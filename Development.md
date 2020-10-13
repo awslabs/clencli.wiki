@@ -1,5 +1,3 @@
-# Development
-
 ## Commands
 
 `CLENCLI` uses [Cobra](cobra). Cobra is built on a structure of commands, arguments & flags.
