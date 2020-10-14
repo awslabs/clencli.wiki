@@ -5,8 +5,8 @@ You can customize the structure of your projects by defining it into `clencli` c
 ```
 init:
   types:
-    - type: basic # clencli will always execute basic init with name default
-      name: default # name of initialization, allow user to name different configs
+    - type: basic # clencli will always execute basic init
+      name: default # name of initialization, allow user to name different configs, will always execute init with name default
       enabled: true # allow to keep the configuration but disable it in any moment
       files: 
         - file:
@@ -33,6 +33,32 @@ init:
             state: file
 ```
 
+You can combine different project types into `init` definition:
+
+```
+init:
+  types:
+    - type: terraform # https://www.hashicorp.com/resources/a-practitioner-s-guide-to-using-hashicorp-terraform-cloud-with-github
+      name: default
+      enabled: true
+      files:
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/main.tf
+            dest: main.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/outputs.tf
+            dest: outputs.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/variables.tf
+            dest: variables.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/.gitignore
+            dest: .gitignore
+            state: file
+```
 
 ## unsplash
 
