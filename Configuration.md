@@ -58,6 +58,51 @@ init:
             src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/.gitignore
             dest: .gitignore
             state: file
+    - type: cloudformation
+      name: default
+      enabled: true
+      files:
+        - file:
+            src: https://raw.githubusercontent.com/awslabs/aws-cloudformation-templates/master/aws/solutions/WordPress_Single_Instance.yaml
+            dest: stack.yml
+            state: file
+```
+
+You can also name you initializations and only execute them for the type of project you want:
+```
+init:
+  types:
+    - type: terraform # https://www.hashicorp.com/resources/a-practitioner-s-guide-to-using-hashicorp-terraform-cloud-with-github
+      name: module
+      enabled: true
+      files:
+        - file:
+            path: modules
+            state: directory
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/main.tf
+            dest: modules/main.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/outputs.tf
+            dest: modules/outputs.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/variables.tf
+            dest: modules/variables.tf
+            state: file
+        - file:
+            src: https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/.gitignore
+            dest: .gitignore
+            state: file
+    - type: cloudformation
+      name: nested
+      enabled: true
+      files:
+        - file:
+            src: https://raw.githubusercontent.com/valter-silva-au/company-master-template/main/cloudformation-nested-stack.yml
+            dest: nested-stack.yml
+            state: file
 ```
 
 ## unsplash
