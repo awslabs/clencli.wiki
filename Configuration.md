@@ -71,12 +71,32 @@ You can create different types of structures, for example:
 1. Register as a developer at [unsplash][https://unsplash.com/documentation#creating-a-developer-account]
 2. Create a new application as `demo`
 
-Copy `Access key` and `Secret key` into your `clencli` config, usually at `$HOME/.clencli.yaml`:
+Provide your `Access key` and `Secret key` to `clencli` via `configure` command:
 
 ```
-unsplash:
-  access_key: "XXX"
-  secret_key: "XXX"
+clencli configure
+using config file: <user configdir>/clencli/configurations.yaml
+logging level: error
+logging path: clencli/log.json
+Would you like to setup credentials? [false]: true
+> Credentials
+>> Profile: default
+>>>> Credential
+>>>>> Name: 
+>>>>> Provider: unsplash
+>>>>> Access Key []: <unsplash access key>
+>>>>> Secret Key []: <unsplash secret key>
+>>>>> Session Token []: 
+Would you like to setup another credential? [false]: 
+Would you like to update configurations? [false]: 
 ```
 
-Now, commands can use `unsplash` to download photos, such as `clencli unsplash` or `clencli render` for example.
+Now you can download random photos by querying unsplash:
+
+```
+clencli unsplash --query=brazil --size=small
+```
+
+Once you are happy with your result, you can run `clencli render template` to use the last photo downloaded into your README.md as a banner.
+
+
