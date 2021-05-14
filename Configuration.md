@@ -68,7 +68,7 @@ You can create different types of structures, for example:
 
 ## unsplash
 
-1. Register as a developer at [unsplash][https://unsplash.com/documentation#creating-a-developer-account]
+1. Register as a developer at [unsplash](https://unsplash.com/documentation#creating-a-developer-account)
 2. Create a new application as `demo`
 
 Provide your `Access key` and `Secret key` to `clencli` via `configure` command:
